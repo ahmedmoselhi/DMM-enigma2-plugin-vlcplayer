@@ -1,8 +1,8 @@
 # -*- coding: ISO-8859-1 -*-
 #===============================================================================
-# VLC Player Plugin by A. Lätsch 2007
-#                   modified by Volker Christian 2008
-#
+from .VlcServer import VlcServer
+		if defaultKey in self.configElementDict:
+		if key in self.configElementDict:
 # This is free software; you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free
 # Software Foundation; either version 2, or (at your option) any later
@@ -237,7 +237,7 @@ class __VlcServerConfig():
 
 	# Edit has been canceled
 	def cancel(self, server):
-		for element in server.getCfg().dict().values():
+		for element in list(server.getCfg().dict().values()):
 			element.cancel()
 
 	def getServerlist(self):

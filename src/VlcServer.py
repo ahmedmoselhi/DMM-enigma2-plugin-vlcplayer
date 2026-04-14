@@ -1,9 +1,9 @@
 # -*- coding: ISO-8859-1 -*-
 #===============================================================================
-# VLC Player Plugin by A. Lätsch 2007
-#                   modified by Volker Christian 2008
-#
-# This is free software; you can redistribute it and/or modify it under
+from sys import maxsize
+from urllib.parse import urlencode
+from urllib.request import urlopen, Request
+from .VlcPlayer import VlcPlayer, isDvdUrl
 # the terms of the GNU General Public License as published by the Free
 # Software Foundation; either version 2, or (at your option) any later
 # version.
@@ -162,11 +162,12 @@ class VlcServer:
 		httpreq = Request("http://" + location + uri)
 		if self.getPassword():
 			username = '' # VLC uses empty username
-			authorization = base64.encodestring('%s:%s' % (username, self.getPassword()))[:-1]
+			credentials = ('%s:%s' % (username, self.getPassword())).encode('utf-8')
+			authorization = base64.b64encode(credentials).decode('ascii')
 			httpreq.add_header("Authorization", "Basic %s" % authorization)
 		resp = urlopen(httpreq)
 		if resp is None:
-			raise IOError, "No response from Server"
+			raise IOError("No response from Server")
 		xml = parse(resp)
 		resp.close()
 		return xml
@@ -216,7 +217,7 @@ class VlcServer:
 		return dlg
 	
 	def playFile(self, filename, videoPid, audioPid):
-		streamName = "dream" + str(randint(0, maxint))
+		streamName = "dream" + str(randint(0, maxsize))
 		transcode = []
 
 		doDirect = isDvdUrl(filename) or re.match("(?i).*\.(mpg|mpeg|ts)$", filename.lower())
@@ -270,7 +271,7 @@ class VlcServer:
 			param["input"] = param["input"] + ' ' + ' '.join(param["option"])
 			del param["option"]
 
-		print "[VLC] playfile", param
+		print("[VLC] playfile", param)
 
 		xml = self.__xmlRequest("status", param)
 		error = xml.getElementsByTagName("error")
@@ -279,7 +280,7 @@ class VlcServer:
 			if len(self.lastError) == 0:
 				self.lastError = None
 			else:
-				print "[VLC] VlcControl error:", self.lastError
+				print("[VLC] VlcControl error:", self.lastError)
 			return None
 		else:
 			self.lastError = None
@@ -287,7 +288,8 @@ class VlcServer:
 		port = self.getHttpPort()
 		if self.getPassword():
 			username = '' # VLC uses empty username
-			authorization = base64.encodestring('%s:%s' % (username, self.getPassword()))[:-1]
+			credentials = ('%s:%s' % (username, self.getPassword())).encode('utf-8')
+			authorization = base64.b64encode(credentials).decode('ascii')
 			host = authorization + "@" + host
 		return "http://%s:%d/%s.ts" % (host, port, streamName)
 
@@ -304,7 +306,7 @@ class VlcServer:
 		self.__xmlRequest("status", {"command": "pl_delete", "id": str(id)})
 
 	def deleteCurrentTree(self):
-		print "[VLC] delete current tree"
+		print("[VLC] delete current tree")
 		currentElement = self.getCurrentElement()
 		while currentElement is not None and currentElement.parentNode.getAttribute("ro") != "ro":
 			currentElement = currentElement.parentNode
@@ -312,7 +314,7 @@ class VlcServer:
 			id = int(currentElement.getAttribute("id"))
 			self.delete(id)
 		else:
-			print "[VLC] no current element!"
+			print("[VLC] no current element!")
 		
 	def seek(self, value):
 		"""  Allowed values are of the form:
