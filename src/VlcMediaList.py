@@ -1,7 +1,7 @@
 # -*- coding: ISO-8859-1 -*-
 #===============================================================================
-# VLC Player Plugin by A. Lätsch 2007
-#                   modified by Volker Christian 2008
+from .VlcFileList import VlcFileList
+from .VlcPlayList import VlcPlayList
 #
 # This is free software; you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free
@@ -90,7 +90,7 @@ class VlcMediaListScreen(Screen):
 		try:
 			for id in self.playlistIds:
 				self.server.delete(id)
-		except Exception, e:
+		except Exception as e:
 			pass
 			
 	def close(self, proceed = False):
@@ -119,7 +119,7 @@ class VlcMediaListScreen(Screen):
 			self["key_red"].setText(_("filter on"))
 		try:
 			self.updateFilelist()
-		except Exception, e:
+		except Exception as e:
 			self.session.open(
 				MessageBox, _("Error updating filelist from server %(server)s:\n%(error)s" % (
 						{"server" : self.server.getName(), "error" : e})
@@ -156,7 +156,7 @@ class VlcMediaListScreen(Screen):
 						self.playlistIds.append(id)
 						self.updatePlaylist()
 						self.switchToPlayList()
-				except Exception, e:
+				except Exception as e:
 					self.session.open(
 						MessageBox, _("Error loading playlist %(media)s into server %(server)s:\n%(error)s" % (
 								{"media" : media, "server" : self.server.getName(), "error" : e})
@@ -172,13 +172,13 @@ class VlcMediaListScreen(Screen):
 	def getFilesAndDirsCB(self, currentDirectory, regex):
 		try:
 			return self.server.getFilesAndDirs(currentDirectory, regex)
-		except ExpatError, e:
+		except ExpatError as e:
 			self.session.open(
 				MessageBox, _("Error loading playlist into server %(server)s:\n%(error)s" % (
 						{"server" : self.server.getName(), "error" : e })
 					), MessageBox.TYPE_ERROR)
-			raise ExpatError, e
-		except Exception, e:
+			raise ExpatError(e)
+		except Exception as e:
 			self.session.open(
 				MessageBox, _("Error loading filelist into server %(server)s:\n%(error)s" % (
 						{"server" : self.server.getName(), "error" : e })
@@ -188,12 +188,12 @@ class VlcMediaListScreen(Screen):
 	def getPlaylistEntriesCB(self):
 		try:
 			return self.server.getPlaylistEntries()
-		except ExpatError, e:
+		except ExpatError as e:
 			self.session.open(
 				MessageBox, _("Error loading playlist into server %(server)s:\n%(error)s" % (
 						{"server" : self.server.getName(), "error" : e })
 					), MessageBox.TYPE_ERROR)
-		except Exception, e:
+		except Exception as e:
 			self.session.open(
 				MessageBox, _("Error loading playlist into server %(server)s:\n%(error)s" % (
 						{"server" : self.server.getName(), "error" : e })

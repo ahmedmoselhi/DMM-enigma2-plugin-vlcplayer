@@ -1,7 +1,7 @@
 # -*- coding: ISO-8859-1 -*-
 #===============================================================================
-# VLC Player Plugin by A. Lätsch 2007
-#                   modified by Volker Christian 2008
+from .VlcServerConfig import vlcServerConfig
+from .VlcServerConfig import VlcServerConfigScreen
 #
 # This is free software; you can redistribute it and/or modify it under
 # the terms of the GNU General Public License as published by the Free

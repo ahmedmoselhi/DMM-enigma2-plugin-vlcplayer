@@ -1,6 +1,6 @@
 # -*- coding: ISO-8859-1 -*-
 #===============================================================================
-# VLC Player Plugin by A. Lätsch 2007
+# VLC Player Plugin by A. LÃ¤tsch 2007
 #                   modified by Volker Christian 2008
 #
 # This is free software; you can redistribute it and/or modify it under
@@ -64,7 +64,7 @@ class VlcPlayList(MenuList):
 			for file in files:
 				name, path = file
 				fileEntries.append((name, path))
-			fileEntries.sort(cmp = lambda x, y: cmp(x[1][7], y[1][7]))
+			fileEntries.sort(key = lambda x: x[1][7])
 		self.list = fileEntries
 		self.l.setList(self.list)
 		self.moveToIndex(0)

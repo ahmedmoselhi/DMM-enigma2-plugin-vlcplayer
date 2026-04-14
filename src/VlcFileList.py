@@ -1,6 +1,6 @@
 # -*- coding: ISO-8859-1 -*-
 #===============================================================================
-# VLC Player Plugin by A. Lätsch 2007
+# VLC Player Plugin by A. LÃ¤tsch 2007
 #                   modified by Volker Christian 2008
 #
 # This is free software; you can redistribute it and/or modify it under
@@ -82,9 +82,9 @@ class VlcFileList(MenuList):
 		else:
 			extension = name.split('.')
 			extension = extension[-1].lower()
-			if MEDIA_EXTENSIONS.has_key(extension):
+			if extension in MEDIA_EXTENSIONS:
 				png = LoadPixmap(resolveFilename(SCOPE_SKIN_IMAGE, "extensions/" + MEDIA_EXTENSIONS[extension] + ".png"))
-			elif PLAYLIST_EXTENSIONS.has_key(extension):
+			elif extension in PLAYLIST_EXTENSIONS:
 				png = LoadPixmap(resolveFilename(SCOPE_PLUGINS, "Extensions/VlcPlayer/") + PLAYLIST_EXTENSIONS[extension])
 			else:
 				png = None
@@ -107,8 +107,8 @@ class VlcFileList(MenuList):
 			for directory in directories:
 				name, path = directory
 				directoryEntries.append((path, True, name))
-			fileEntries.sort(cmp = lambda x, y: cmp(x[0], y[0]))
-			directoryEntries.sort(cmp = lambda x, y: cmp(x[0], y[0]))
+			fileEntries.sort(key = lambda x: x[0])
+			directoryEntries.sort(key = lambda x: x[0])
 			success = True
 		self.list = directoryEntries + fileEntries
 		self.l.setList(self.list)
@@ -135,8 +135,8 @@ class VlcFileList(MenuList):
 			else:
 				self.currentDirectory = previousDirectory
 				ret = None, None
-		except ExpatError, e:
-			print e
+		except ExpatError as e:
+			print(e)
 			self.currentDirectory = previousDirectory
 			self.update()
 			ret = None, self.currentDirectory
